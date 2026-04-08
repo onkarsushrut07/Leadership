@@ -21,13 +21,15 @@ jobs:
       - name: Authenticate Sandbox
         run: |
           echo "${{ secrets.DEV_PARTIAL_AUTH_URL }}" > auth.txt
-          sf org login sfdx-url --sfdx-url-file auth.txt --alias leaderDashboard
+          sf org login sfdx-url \
+            --sfdx-url-file auth.txt \
+            --alias leaderDashboard \
+            --set-default
 
       - name: Deploy to Sandbox
         run: |
           echo "Deploying to sandbox..."
           sf project deploy start \
-            --target-org sandbox \
             --test-level NoTestRun \
             --wait 10
 
