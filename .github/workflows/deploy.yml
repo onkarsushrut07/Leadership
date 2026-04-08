@@ -1,21 +1,42 @@
-name: Salesforce CI
+name: Leadership Dashboard CI/CD
 
 on:
   push:
     branches:
-      - main
       - develop
 
 jobs:
-  test:
+  deploy-and-merge:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout develop
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Salesforce CLI
         run: npm install -g @salesforce/cli
 
-      - name: Verify CLI
-        run: sf --version
+      - name: Authenticate Sandbox
+        run: |
+          echo "${{ secrets.DEV_PARTIAL_AUTH_URL }}" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias sandbox
+
+      - name: Deploy to Sandbox
+        run: |
+          echo "Deploying to sandbox..."
+          sf project deploy start \
+            --target-org sandbox \
+            --test-level NoTestRun \
+            --wait 10
+
+      - name: Merge develop → main
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "actions@github.com"
+
+          git checkout main
+          git pull origin main
+          git merge develop
+          git push origin main
