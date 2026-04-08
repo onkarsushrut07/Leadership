@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Metric__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Metric</label>
+    <referenceTo>Dashboard_Metric__c</referenceTo>
+    <relationshipLabel>Weekly Entries</relationshipLabel>
+    <relationshipName>Weekly_Entries</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
