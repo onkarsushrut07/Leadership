@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="CEO Dashboard Setup Wizard">
+
+        <!-- Progress Indicator -->
+        <lightning-progress-indicator current-step={currentStep} type="base">
+            <lightning-progress-step label="Welcome" value="1"></lightning-progress-step>
+            <lightning-progress-step label="Metrics" value="2"></lightning-progress-step>
+            <lightning-progress-step label="Mapping" value="3"></lightning-progress-step>
+            <lightning-progress-step label="Targets" value="4"></lightning-progress-step>
+            <lightning-progress-step label="Generate" value="5"></lightning-progress-step>
+        </lightning-progress-indicator>
+
+        <!-- Step Rendering -->
+        <template if:true={isStep1}>
+            <c-ceo-setup-step-welcome></c-ceo-setup-step-welcome>
+        </template>
+
+        <template if:true={isStep2}>
+            <c-ceo-setup-step-metrics
+                selected-metrics={setupData.selectedMetrics}
+                onupdatemetrics={handleMetricsUpdate}>
+            </c-ceo-setup-step-metrics>
+        </template>
+
+        <!-- Navigation -->
+        <div class="slds-m-top_medium slds-align_absolute-center">
+            <lightning-button label="Back" onclick={handleBack} disabled={isFirstStep}></lightning-button>
+            <lightning-button variant="brand" label="Next" onclick={handleNext} class="slds-m-left_small"></lightning-button>
+        </div>
+
+    </lightning-card>
+</template>
