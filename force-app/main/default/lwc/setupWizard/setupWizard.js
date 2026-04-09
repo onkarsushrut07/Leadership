@@ -1,42 +1,46 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement } from 'lwc';
 
-export default class setupWizard extends LightningElement {
+const STEP_LABELS = ['Welcome', 'Select Metrics', 'Field Mapping', 'Set Targets', 'Generate'];
+const STEP_SUBLABELS = ['Overview', 'Choose KPIs', 'Map Fields', 'Set Goals', 'Go Live'];
 
-    currentStep = "1";
+export default class Ceo_SetupWizard extends LightningElement {
 
-    @track setupData = {
-        selectedMetrics: []
-    };
+    currentStep = 1;
 
-    // Step getters
-    get isStep1() {
-        return this.currentStep === "1";
+    get currentStepLabel() {
+        return STEP_LABELS[this.currentStep - 1];
     }
 
-    get isStep2() {
-        return this.currentStep === "2";
+    get progressPercent() {
+        return Math.round(((this.currentStep - 1) / 4) * 100);
     }
 
-    get isFirstStep() {
-        return this.currentStep === "1";
+    get progressStyle() {
+        return `width: ${this.progressPercent}%;`;
+    }
+
+    get stepDots() {
+        return STEP_LABELS.map((label, idx) => {
+            const step       = idx + 1;
+            const isActive   = step === this.currentStep;
+            const isCompleted = step < this.currentStep;
+
+            return {
+                step,
+                label,
+                sublabel:      STEP_SUBLABELS[idx],
+                isCompleted,
+                // Circle styling
+                circleCss: `stepper-circle ${isCompleted ? 'stepper-circle--done' : ''} ${isActive ? 'stepper-circle--active' : ''} ${!isCompleted && !isActive ? 'stepper-circle--pending' : ''}`,
+                // Connector line (hidden for step 1)
+                connectorCss: `stepper-connector ${step === 1 ? 'stepper-connector--hidden' : ''} ${isCompleted ? 'stepper-connector--done' : ''}`,
+                // Label
+                labelCss: `stepper-label ${isActive ? 'stepper-label--active' : ''} ${isCompleted ? 'stepper-label--done' : ''}`
+            };
+        });
     }
 
     handleNext() {
-        let step = parseInt(this.currentStep, 10);
-        if (step < 5) {
-            this.currentStep = (step + 1).toString();
-        }
-    }
-
-    handleBack() {
-        let step = parseInt(this.currentStep, 10);
-        if (step > 1) {
-            this.currentStep = (step - 1).toString();
-        }
-    }
-
-    // Receive data from child
-    handleMetricsUpdate(event) {
-        this.setupData.selectedMetrics = event.detail;
+        this.dispatchEvent(new CustomEvent('next'));
     }
 }

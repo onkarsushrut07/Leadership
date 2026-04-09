@@ -1,0 +1,318 @@
+.wizard-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f4f6f9;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+.wizard-header {
+    background: #fff;
+    padding: 1.25rem 2rem 1.5rem;
+    border-bottom: 1px solid #e0e5ee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.wizard-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.wizard-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0;
+    flex: 1;
+}
+
+.step-label {
+    font-size: 0.78rem;
+    color: #5e6e82;
+    font-weight: 600;
+    background: #eef3f9;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+}
+
+.stepper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+}
+
+.stepper-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+}
+
+.stepper-connector {
+    position: absolute;
+    top: 18px;             /* vertically centred on the 36px circle */
+    right: 50%;
+    left: -50%;
+    height: 3px;
+    background: #e0e5ee;
+    z-index: 0;
+    transition: background 0.35s ease;
+}
+
+.stepper-connector--hidden {
+    display: none;
+}
+
+.stepper-connector--done {
+    background: linear-gradient(90deg, #0176d3, #032d60);
+}
+
+.stepper-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.stepper-circle--pending {
+    background: #fff;
+    border: 2px solid #d0d9e8;
+}
+
+.stepper-circle--active {
+    background: #0176d3;
+    border: 2px solid #0176d3;
+    box-shadow: 0 0 0 4px rgba(1, 118, 211, 0.15);
+}
+
+.stepper-circle--done {
+    background: linear-gradient(135deg, #0176d3, #032d60);
+    border: 2px solid #0176d3;
+}
+
+.step-number {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.stepper-circle--pending .step-number  { color: #8a9ab5; }
+.stepper-circle--active .step-number   { color: #fff; }
+
+.step-check-icon {
+    --lwc-colorIconDefault: #fff;
+}
+
+.stepper-label-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.5rem;
+    gap: 0.15rem;
+}
+
+.stepper-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #8a9ab5;
+    text-align: center;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.stepper-label--active  { color: #0176d3; }
+.stepper-label--done    { color: #032d60; }
+
+.stepper-sublabel {
+    font-size: 0.68rem;
+    color: #b0bec8;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.wizard-body {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.welcome-hero {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+}
+
+.welcome-icon {
+    margin-bottom: 1rem;
+}
+
+.welcome-heading {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0 0 0.75rem;
+}
+
+.welcome-subtext {
+    font-size: 1rem;
+    color: #5e6e82;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.feature-tile {
+    background: #fff;
+    border: 1px solid #e0e5ee;
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: box-shadow 0.2s;
+}
+
+.feature-tile:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.feature-tile h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0.6rem 0 0.3rem;
+}
+
+.feature-tile p {
+    font-size: 0.82rem;
+    color: #5e6e82;
+    margin: 0;
+}
+
+.wizard-footer {
+    background: #fff;
+    border-top: 1px solid #e0e5ee;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+}
+
+@media (max-width: 768px) {
+    .wizard-header { padding: 0.75rem 1rem 1rem; }
+    .wizard-body   { padding: 1rem; }
+    .wizard-footer { padding: 0.75rem 1rem; }
+    .feature-grid  { grid-template-columns: 1fr 1fr; }
+    .stepper-sublabel  { display: none; }
+    .stepper-label     { font-size: 0.65rem; }
+    .stepper-circle    { width: 28px; height: 28px; }
+    .stepper-connector { top: 13px; }
+}
+
+
+.wizard-body {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.welcome-hero {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+}
+
+.welcome-icon {
+    margin-bottom: 1rem;
+}
+
+.welcome-heading {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0 0 0.75rem;
+}
+
+.welcome-subtext {
+    font-size: 1rem;
+    color: #5e6e82;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.feature-tile {
+    background: #fff;
+    border: 1px solid #e0e5ee;
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: box-shadow 0.2s;
+}
+
+.feature-tile:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.feature-tile h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0.6rem 0 0.3rem;
+}
+
+.feature-tile p {
+    font-size: 0.82rem;
+    color: #5e6e82;
+    margin: 0;
+}
+
+.wizard-footer {
+    background: #fff;
+    border-top: 1px solid #e0e5ee;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+}
+
+@media (max-width: 768px) {
+    .wizard-header { padding: 0.75rem 1rem 0.5rem; }
+    .wizard-body   { padding: 1rem; }
+    .wizard-footer { padding: 0.75rem 1rem; }
+    .feature-grid  { grid-template-columns: 1fr 1fr; }
+    .step-dot-label { display: none; }
+}

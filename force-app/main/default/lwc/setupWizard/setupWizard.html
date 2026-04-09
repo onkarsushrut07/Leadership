@@ -1,32 +1,82 @@
 <template>
-    <lightning-card title="CEO Dashboard Setup Wizard">
+    <div class="wizard-wrapper">
 
-        <!-- Progress Indicator -->
-        <lightning-progress-indicator current-step={currentStep} type="base">
-            <lightning-progress-step label="Welcome" value="1"></lightning-progress-step>
-            <lightning-progress-step label="Metrics" value="2"></lightning-progress-step>
-            <lightning-progress-step label="Mapping" value="3"></lightning-progress-step>
-            <lightning-progress-step label="Targets" value="4"></lightning-progress-step>
-            <lightning-progress-step label="Generate" value="5"></lightning-progress-step>
-        </lightning-progress-indicator>
+        <div class="wizard-header">
+            <div class="wizard-title-row">
+                <lightning-icon icon-name="utility:dashboard" size="small"></lightning-icon>
+                <h1 class="wizard-title">CEO Dashboard Setup</h1>
+                <span class="step-label">Step {currentStep} of 5</span>
+            </div>
 
-        <!-- Step Rendering -->
-        <!-- <template if:true={isStep1}>
-            <c-ceo-setup-step-welcome></c-ceo-setup-step-welcome>
-        </template> -->
+            <div class="stepper">
+                <template for:each={stepDots} for:item="dot">
+                    <div key={dot.step} class="stepper-item">
 
-        <!-- <template if:true={isStep2}>
-            <c-ceo-setup-step-metrics
-                selected-metrics={setupData.selectedMetrics}
-                onupdatemetrics={handleMetricsUpdate}>
-            </c-ceo-setup-step-metrics>
-        </template> -->
+                        <div class={dot.connectorCss}></div>
 
-        <!-- Navigation -->
-        <div class="slds-m-top_medium slds-align_absolute-center">
-            <lightning-button label="Back" onclick={handleBack} disabled={isFirstStep}></lightning-button>
-            <lightning-button variant="brand" label="Next" onclick={handleNext} class="slds-m-left_small"></lightning-button>
+                        <div class={dot.circleCss}>
+                            <template if:true={dot.isCompleted}>
+                                <lightning-icon icon-name="utility:check" size="xx-small" class="step-check-icon"></lightning-icon>
+                            </template>
+                            <template if:false={dot.isCompleted}>
+                                <span class="step-number">{dot.step}</span>
+                            </template>
+                        </div>
+
+                        <div class="stepper-label-group">
+                            <span class={dot.labelCss}>{dot.label}</span>
+                            <span class="stepper-sublabel">{dot.sublabel}</span>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
         </div>
 
-    </lightning-card>
+        <div class="wizard-body">
+            <div class="welcome-hero">
+                <lightning-icon icon-name="utility:chart" size="large" class="welcome-icon"></lightning-icon>
+                <h2 class="welcome-heading">Get your CEO Dashboard running in 15 minutes.</h2>
+                <p class="welcome-subtext">
+                    This wizard will walk you through selecting your key metrics, mapping your
+                    Salesforce fields, setting performance targets, and generating your live
+                    dashboard — all from a single screen.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-tile">
+                    <lightning-icon icon-name="utility:metrics" size="small"></lightning-icon>
+                    <h3>18 Pre-Built Metrics</h3>
+                    <p>Revenue, Pipeline, Conversion, and Activity — ready to go.</p>
+                </div>
+                <div class="feature-tile">
+                    <lightning-icon icon-name="utility:target" size="small"></lightning-icon>
+                    <h3>Custom Targets &amp; RAG Status</h3>
+                    <p>Set Green / Yellow / Red thresholds per metric.</p>
+                </div>
+                <div class="feature-tile">
+                    <lightning-icon icon-name="utility:refresh" size="small"></lightning-icon>
+                    <h3>Auto-Refreshing Data</h3>
+                    <p>Scheduled job recalculates every morning at 6 AM.</p>
+                </div>
+                <div class="feature-tile">
+                    <lightning-icon icon-name="utility:timesheet" size="small"></lightning-icon>
+                    <h3>8 Weeks of History</h3>
+                    <p>Navigate back in time to compare week-over-week trends.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="wizard-footer">
+            <div></div>
+            <lightning-button
+                variant="brand"
+                label="Next →"
+                onclick={handleNext}>
+            </lightning-button>
+        </div>
+
+    </div>
 </template>
