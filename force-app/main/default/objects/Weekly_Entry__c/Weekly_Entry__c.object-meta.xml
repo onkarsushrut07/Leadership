@@ -155,8 +155,9 @@
     <externalSharingModel>Private</externalSharingModel>
     <label>Weekly Entry</label>
     <nameField>
+        <displayFormat>WE-{00000}</displayFormat>
         <label>Weekly Entry Name</label>
-        <type>Text</type>
+        <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Weekly Entries</pluralLabel>
     <searchLayouts></searchLayouts>

@@ -5,7 +5,7 @@
     <label>Metric</label>
     <referenceTo>Dashboard_Metric__c</referenceTo>
     <relationshipLabel>Weekly Entries</relationshipLabel>
-    <relationshipName>Weekly_Entries</relationshipName>
+    <relationshipName>Weekly_Entries1</relationshipName>
     <required>true</required>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
