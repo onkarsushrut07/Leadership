@@ -1,19 +1,23 @@
 <template>
     <div class="wizard-wrapper">
 
-        <div class="wizard-header">
-            <div class="wizard-title-row">
-                <lightning-icon icon-name="utility:dashboard" size="small"></lightning-icon>
-                <h1 class="wizard-title">CEO Dashboard Setup</h1>
-                <span class="step-label">Step {currentStep} of 5</span>
+        <!-- HEADER + STEPPER-->
+        <div class="wizard-header slds-p-around_medium">
+
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                    <lightning-icon icon-name="utility:dashboard" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    <h1 class="slds-text-heading_small">CEO Dashboard Setup</h1>
+                </div>
+                <div class="slds-col">
+                    <span class="slds-badge slds-badge_lightest">Step {currentStep} of 5</span>
+                </div>
             </div>
 
             <div class="stepper">
                 <template for:each={stepDots} for:item="dot">
                     <div key={dot.step} class="stepper-item">
-
                         <div class={dot.connectorCss}></div>
-
                         <div class={dot.circleCss}>
                             <template if:true={dot.isCompleted}>
                                 <lightning-icon icon-name="utility:check" size="xx-small" class="step-check-icon"></lightning-icon>
@@ -22,60 +26,192 @@
                                 <span class="step-number">{dot.step}</span>
                             </template>
                         </div>
-
-                        <div class="stepper-label-group">
+                        <div class="slds-grid slds-grid_vertical slds-grid_align-center slds-m-top_xx-small">
                             <span class={dot.labelCss}>{dot.label}</span>
-                            <span class="stepper-sublabel">{dot.sublabel}</span>
+                            <span class="slds-text-body_small stepper-sublabel">{dot.sublabel}</span>
                         </div>
-
                     </div>
                 </template>
             </div>
         </div>
 
-        <div class="wizard-body">
-            <div class="welcome-hero">
-                <lightning-icon icon-name="utility:chart" size="large" class="welcome-icon"></lightning-icon>
-                <h2 class="welcome-heading">Get your CEO Dashboard running in 15 minutes.</h2>
-                <p class="welcome-subtext">
-                    This wizard will walk you through selecting your key metrics, mapping your
-                    Salesforce fields, setting performance targets, and generating your live
-                    dashboard — all from a single screen.
-                </p>
-            </div>
+        <!-- STEP 1 — WELCOME -->
+        <template if:true={isStep1}>
+            <div class="slds-container_x-large slds-container_center slds-p-around_large">
 
-            <div class="feature-grid">
-                <div class="feature-tile">
-                    <lightning-icon icon-name="utility:metrics" size="small"></lightning-icon>
-                    <h3>18 Pre-Built Metrics</h3>
-                    <p>Revenue, Pipeline, Conversion, and Activity — ready to go.</p>
+                <div class="slds-text-align_center slds-m-bottom_large">
+                    <lightning-icon icon-name="utility:chart" size="large" class="slds-m-bottom_medium"></lightning-icon>
+                    <h2 class="slds-text-heading_large slds-m-bottom_small">
+                        Get your CEO Dashboard running in 15 minutes.
+                    </h2>
+                    <p class="slds-text-body_regular slds-text-color_weak welcome-subtext">
+                        This wizard walks you through selecting metrics, mapping Salesforce fields,
+                        setting targets, and generating your live dashboard — all in one screen.
+                    </p>
                 </div>
-                <div class="feature-tile">
-                    <lightning-icon icon-name="utility:target" size="small"></lightning-icon>
-                    <h3>Custom Targets &amp; RAG Status</h3>
-                    <p>Set Green / Yellow / Red thresholds per metric.</p>
+
+                <div class="slds-grid slds-wrap slds-gutters_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_medium">
+                        <div class="slds-box slds-text-align_center feature-tile">
+                            <lightning-icon icon-name="utility:metrics" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="slds-text-title slds-m-bottom_xx-small">18 Pre-Built Metrics</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Revenue, Pipeline, Conversion, and Activity — ready to go.</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_medium">
+                        <div class="slds-box slds-text-align_center feature-tile">
+                            <lightning-icon icon-name="utility:target" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="slds-text-title slds-m-bottom_xx-small">Custom Targets &amp; RAG</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Set Green / Yellow / Red thresholds per metric.</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_medium">
+                        <div class="slds-box slds-text-align_center feature-tile">
+                            <lightning-icon icon-name="utility:refresh" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="slds-text-title slds-m-bottom_xx-small">Auto-Refreshing Data</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Scheduled job recalculates every morning at 6 AM.</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_medium">
+                        <div class="slds-box slds-text-align_center feature-tile">
+                            <lightning-icon icon-name="utility:timesheet" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p class="slds-text-title slds-m-bottom_xx-small">8 Weeks of History</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Navigate back to compare week-over-week trends.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature-tile">
-                    <lightning-icon icon-name="utility:refresh" size="small"></lightning-icon>
-                    <h3>Auto-Refreshing Data</h3>
-                    <p>Scheduled job recalculates every morning at 6 AM.</p>
-                </div>
-                <div class="feature-tile">
-                    <lightning-icon icon-name="utility:timesheet" size="small"></lightning-icon>
-                    <h3>8 Weeks of History</h3>
-                    <p>Navigate back in time to compare week-over-week trends.</p>
-                </div>
+
             </div>
-        </div>
+        </template>
+
+        <!-- STEP 2 — SELECT METRICS -->
+        <template if:true={isStep2}>
+            <div class="slds-container_x-large slds-container_center slds-p-around_large">
+
+                <!-- Intro -->
+                <div class="slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">Select Your Metrics</h2>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <p class="slds-text-body_regular slds-text-color_weak slds-m-right_small">
+                            Choose the metrics for your dashboard. Defaults are pre-selected.
+                        </p>
+                        <span class="slds-badge slds-badge_brand">{selectedCount} of 18 selected</span>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium slds-wrap slds-gutters_x-small">
+                    <div class="slds-col slds-grid slds-gutters_xx-small">
+                        <button class="slds-button slds-button_neutral" onclick={handleSelectAll}>Select All</button>
+                        <button class="slds-button slds-button_neutral" onclick={handleSelectDefaults}>Defaults Only</button>
+                        <button class="slds-button slds-button_text-destructive" onclick={handleClearAll}>Clear All</button>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-input
+                            type="search"
+                            label=""
+                            placeholder="Search metrics…"
+                            value={searchTerm}
+                            onchange={handleSearch}
+                            variant="label-hidden">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <template for:each={metricsGrouped} for:item="group">
+                    <div key={group.category} class="slds-m-bottom_large">
+
+                        <!-- Category header -->
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-bottom_x-small slds-m-bottom_small category-divider">
+                            <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                                <div class={group.iconWrapCss}>
+                                    <lightning-icon icon-name={group.icon} size="x-small"></lightning-icon>
+                                </div>
+                                <span class="slds-text-heading_small slds-m-left_x-small">{group.category}</span>
+                                <span class="slds-badge slds-m-left_small">{group.selectedCount}/{group.total}</span>
+                            </div>
+                            <div class="slds-col">
+                                <button class="slds-button slds-button_neutral slds-button_small"
+                                        data-category={group.category}
+                                        onclick={handleCategoryToggle}>
+                                    {group.toggleLabel}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Metric cards -->
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <template for:each={group.metrics} for:item="metric">
+                                <template if:true={metric.isVisible}>
+                                    <div key={metric.apiName}
+                                         class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_small">
+                                        <div class={metric.cardCss}
+                                             onclick={handleCardClick}
+                                             data-api-name={metric.apiName}>
+
+                                            <!-- Category colour bar (custom — no SLDS equivalent) -->
+                                            <div class={group.colorBarCss}></div>
+
+                                            <div class="slds-p-around_small">
+                                                <!-- Name + checkbox -->
+                                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start slds-m-bottom_xx-small">
+                                                    <span class="slds-text-body_regular card-metric-name">{metric.name}</span>
+                                                    <div class={metric.checkboxCss}>
+                                                        <template if:true={metric.isSelected}>
+                                                            <lightning-icon icon-name="utility:check" size="xx-small" class="check-icon"></lightning-icon>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <!-- Default badge -->
+                                                <template if:true={metric.isDefault}>
+                                                    <span class="slds-badge slds-m-bottom_xx-small">Default</span>
+                                                </template>
+                                                <!-- Description -->
+                                                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">{metric.description}</p>
+                                                <!-- Source -->
+                                                <span class="slds-badge slds-badge_lightest">{metric.sourceObject} · {metric.aggregation}</span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+
+                        <template if:true={group.isEmpty}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-p-left_x-small">
+                                No metrics match your search in this category.
+                            </p>
+                        </template>
+
+                    </div>
+                </template>
+
+            </div>
+        </template>
 
         <!-- FOOTER -->
-        <div class="wizard-footer">
-            <div></div>
-            <lightning-button
-                variant="brand"
-                label="Next →"
-                onclick={handleNext}>
-            </lightning-button>
+        <div class="wizard-footer slds-p-horizontal_large slds-p-vertical_medium">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                <div class="slds-col">
+                    <template if:true={showBackButton}>
+                        <lightning-button label="← Back" variant="neutral" onclick={handleBack}></lightning-button>
+                    </template>
+                </div>
+                <div class="slds-col slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                    <template if:true={isStep2}>
+                        <template if:false={hasSelections}>
+                            <span class="slds-text-color_error slds-text-body_small">Select at least one metric.</span>
+                        </template>
+                    </template>
+                    <lightning-button
+                        variant="brand"
+                        label={nextButtonLabel}
+                        onclick={handleNext}
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
         </div>
 
     </div>
