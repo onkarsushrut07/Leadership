@@ -1,15 +1,16 @@
 <template>
     <div class="wizard-wrapper">
 
-        <!-- HEADER + STEPPER-->
+        <!-- ═══════════════════════════════════════════
+             HEADER + STEPPER  (shared)
+        ════════════════════════════════════════════ -->
         <div class="wizard-header slds-p-around_medium">
-
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
                 <div class="slds-col slds-grid slds-grid_vertical-align-center">
                     <lightning-icon icon-name="utility:dashboard" size="small" class="slds-m-right_x-small"></lightning-icon>
                     <h1 class="slds-text-heading_small">CEO Dashboard Setup</h1>
                 </div>
-                <div class="slds-col">
+                <div class="slds-col slds-shrink">
                     <span class="slds-badge slds-badge_lightest">Step {currentStep} of 5</span>
                 </div>
             </div>
@@ -35,10 +36,11 @@
             </div>
         </div>
 
-        <!-- STEP 1 — WELCOME -->
+        <!-- ═══════════════════════════════════════════
+             STEP 1 — WELCOME
+        ════════════════════════════════════════════ -->
         <template if:true={isStep1}>
             <div class="slds-container_x-large slds-container_center slds-p-around_large">
-
                 <div class="slds-text-align_center slds-m-bottom_large">
                     <lightning-icon icon-name="utility:chart" size="large" class="slds-m-bottom_medium"></lightning-icon>
                     <h2 class="slds-text-heading_large slds-m-bottom_small">
@@ -80,15 +82,15 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </template>
 
-        <!-- STEP 2 — SELECT METRICS -->
+        <!-- ═══════════════════════════════════════════
+             STEP 2 — SELECT METRICS
+        ════════════════════════════════════════════ -->
         <template if:true={isStep2}>
             <div class="slds-container_x-large slds-container_center slds-p-around_large">
 
-                <!-- Intro -->
                 <div class="slds-m-bottom_medium">
                     <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">Select Your Metrics</h2>
                     <div class="slds-grid slds-grid_vertical-align-center">
@@ -105,7 +107,7 @@
                         <button class="slds-button slds-button_neutral" onclick={handleSelectDefaults}>Defaults Only</button>
                         <button class="slds-button slds-button_text-destructive" onclick={handleClearAll}>Clear All</button>
                     </div>
-                    <div class="slds-col">
+                    <div class="slds-col slds-shrink">
                         <lightning-input
                             type="search"
                             label=""
@@ -117,11 +119,8 @@
                     </div>
                 </div>
 
-                <!-- Categories -->
                 <template for:each={metricsGrouped} for:item="group">
                     <div key={group.category} class="slds-m-bottom_large">
-
-                        <!-- Category header -->
                         <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-bottom_x-small slds-m-bottom_small category-divider">
                             <div class="slds-col slds-grid slds-grid_vertical-align-center">
                                 <div class={group.iconWrapCss}>
@@ -130,7 +129,7 @@
                                 <span class="slds-text-heading_small slds-m-left_x-small">{group.category}</span>
                                 <span class="slds-badge slds-m-left_small">{group.selectedCount}/{group.total}</span>
                             </div>
-                            <div class="slds-col">
+                            <div class="slds-col slds-shrink">
                                 <button class="slds-button slds-button_neutral slds-button_small"
                                         data-category={group.category}
                                         onclick={handleCategoryToggle}>
@@ -139,7 +138,6 @@
                             </div>
                         </div>
 
-                        <!-- Metric cards -->
                         <div class="slds-grid slds-wrap slds-gutters_small">
                             <template for:each={group.metrics} for:item="metric">
                                 <template if:true={metric.isVisible}>
@@ -148,12 +146,8 @@
                                         <div class={metric.cardCss}
                                              onclick={handleCardClick}
                                              data-api-name={metric.apiName}>
-
-                                            <!-- Category colour bar (custom — no SLDS equivalent) -->
                                             <div class={group.colorBarCss}></div>
-
                                             <div class="slds-p-around_small">
-                                                <!-- Name + checkbox -->
                                                 <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start slds-m-bottom_xx-small">
                                                     <span class="slds-text-body_regular card-metric-name">{metric.name}</span>
                                                     <div class={metric.checkboxCss}>
@@ -162,16 +156,12 @@
                                                         </template>
                                                     </div>
                                                 </div>
-                                                <!-- Default badge -->
                                                 <template if:true={metric.isDefault}>
                                                     <span class="slds-badge slds-m-bottom_xx-small">Default</span>
                                                 </template>
-                                                <!-- Description -->
                                                 <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">{metric.description}</p>
-                                                <!-- Source -->
                                                 <span class="slds-badge slds-badge_lightest">{metric.sourceObject} · {metric.aggregation}</span>
                                             </div>
-
                                         </div>
                                     </div>
                                 </template>
@@ -183,14 +173,152 @@
                                 No metrics match your search in this category.
                             </p>
                         </template>
-
                     </div>
                 </template>
 
             </div>
         </template>
 
-        <!-- FOOTER -->
+        <!-- ═══════════════════════════════════════════
+             STEP 3 — FIELD MAPPING
+        ════════════════════════════════════════════ -->
+        <template if:true={isStep3}>
+            <div class="slds-container_x-large slds-container_center slds-p-around_large">
+
+                <!-- Intro -->
+                <div class="slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">Field Mapping</h2>
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        Each metric is pre-mapped to standard Salesforce fields. Update any row
+                        if your org uses custom fields or a different stage name.
+                    </p>
+                </div>
+
+                <!-- Info callout using SLDS notify -->
+                <div class="slds-notify slds-notify_alert slds-alert_info slds-m-bottom_medium" role="alert">
+                    <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    <span class="slds-text-body_small">
+                        <strong>Filter Criteria</strong> is a SOQL WHERE clause snippet — do not include the word WHERE.
+                        Example: <code>StageName = 'Closed Won' AND CloseDate = THIS_MONTH</code>
+                    </span>
+                </div>
+
+                <!-- One accordion section per category -->
+                <lightning-accordion allow-multiple-sections-open active-section-name={allCategorySlugs}>
+                    <template for:each={mappingGrouped} for:item="group">
+                        <lightning-accordion-section key={group.category} name={group.category} label={group.category}>
+
+                            <!-- Column headers -->
+                            <div class="slds-grid slds-gutters_small slds-m-bottom_x-small mapping-header">
+                                <div class="slds-col slds-size_3-of-12 slds-large-size_3-of-12">
+                                    <span class="slds-text-title_caps slds-text-color_weak">Metric</span>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12">
+                                    <span class="slds-text-title_caps slds-text-color_weak">Source Object</span>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12">
+                                    <span class="slds-text-title_caps slds-text-color_weak">Source Field</span>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12">
+                                    <span class="slds-text-title_caps slds-text-color_weak">Aggregation</span>
+                                </div>
+                                <div class="slds-col slds-size_3-of-12">
+                                    <span class="slds-text-title_caps slds-text-color_weak">Filter Criteria (WHERE)</span>
+                                </div>
+                            </div>
+
+                            <!-- One row per metric -->
+                            <template for:each={group.metrics} for:item="metric">
+                                <div key={metric.apiName} class="slds-box slds-box_x-small slds-m-bottom_x-small mapping-row">
+                                    <div class="slds-grid slds-gutters_small slds-grid_vertical-align-center slds-wrap">
+
+                                        <!-- Metric name -->
+                                        <div class="slds-col slds-size_12-of-12 slds-large-size_3-of-12 slds-m-bottom_xx-small">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <span class={group.catBadgeCss}>{group.category}</span>
+                                                <span class="slds-text-body_regular slds-text-color_default slds-m-left_x-small mapping-metric-name">
+                                                    {metric.name}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Source Object -->
+                                        <div class="slds-col slds-size_6-of-12 slds-large-size_2-of-12">
+                                            <lightning-combobox
+                                                label="Source Object"
+                                                variant="label-hidden"
+                                                value={metric.sourceObject}
+                                                options={sourceObjectOptions}
+                                                data-api-name={metric.apiName}
+                                                data-field="sourceObject"
+                                                onchange={handleMappingChange}>
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Source Field -->
+                                        <div class="slds-col slds-size_6-of-12 slds-large-size_2-of-12">
+                                            <lightning-input
+                                                label="Source Field"
+                                                variant="label-hidden"
+                                                value={metric.sourceField}
+                                                placeholder="e.g. Amount"
+                                                data-api-name={metric.apiName}
+                                                data-field="sourceField"
+                                                onchange={handleMappingChange}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Aggregation -->
+                                        <div class="slds-col slds-size_6-of-12 slds-large-size_2-of-12">
+                                            <lightning-combobox
+                                                label="Aggregation"
+                                                variant="label-hidden"
+                                                value={metric.aggregation}
+                                                options={aggregationOptions}
+                                                data-api-name={metric.apiName}
+                                                data-field="aggregation"
+                                                onchange={handleMappingChange}>
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Filter Criteria -->
+                                        <div class="slds-col slds-size_6-of-12 slds-large-size_3-of-12">
+                                            <lightning-input
+                                                label="Filter Criteria"
+                                                variant="label-hidden"
+                                                value={metric.filterCriteria}
+                                                placeholder="e.g. StageName = 'Closed Won'"
+                                                data-api-name={metric.apiName}
+                                                data-field="filterCriteria"
+                                                onchange={handleMappingChange}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Reset button -->
+                                        <div class="slds-col slds-size_12-of-12 slds-large-size_shrink slds-text-align_right">
+                                            <button class="slds-button slds-button_icon slds-button_icon-border"
+                                                    title="Reset to default"
+                                                    data-api-name={metric.apiName}
+                                                    onclick={handleResetMapping}>
+                                                <lightning-icon icon-name="utility:undo" size="xx-small"></lightning-icon>
+                                                <span class="slds-assistive-text">Reset to default</span>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </template>
+
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+
+            </div>
+        </template>
+
+        <!-- ═══════════════════════════════════════════
+             FOOTER  (shared)
+        ════════════════════════════════════════════ -->
         <div class="wizard-footer slds-p-horizontal_large slds-p-vertical_medium">
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
                 <div class="slds-col">
