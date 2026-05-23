@@ -1,0 +1,173 @@
+<template>
+    <template if:true={isOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Create New Metric"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            onclick={handleCancel}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-modal__title slds-hyphenate">Create New Metric</h2>
+                    <p class="slds-text-body_small slds-m-top_xx-small slds-text-color_inverse-weak">
+                        New metric will appear in Step 2 after saving.
+                    </p>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <!-- Row 1: Name + Category -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Metric Name"
+                                value={metric.name}
+                                placeholder="e.g. Total Revenue (MTD)"
+                                required
+                                data-field="name"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-combobox
+                                label="Category"
+                                value={metric.categoryId}
+                                options={categoryOptions}
+                                placeholder="Select category..."
+                                required
+                                data-field="categoryId"
+                                onchange={handleFieldChange}>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Source Object + Source Field -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-combobox
+                                label="Source Object"
+                                value={metric.sourceObject}
+                                options={sourceObjectOptions}
+                                placeholder="Select object..."
+                                required
+                                data-field="sourceObject"
+                                onchange={handleFieldChange}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Source Field (API Name)"
+                                value={metric.sourceField}
+                                placeholder="e.g. Amount"
+                                required
+                                data-field="sourceField"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Aggregation + Metric Type -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-combobox
+                                label="Aggregation"
+                                value={metric.aggregation}
+                                options={aggregationOptions}
+                                placeholder="Select aggregation..."
+                                required
+                                data-field="aggregation"
+                                onchange={handleFieldChange}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-combobox
+                                label="Metric Type"
+                                value={metric.metricType}
+                                options={metricTypeOptions}
+                                placeholder="Select type..."
+                                data-field="metricType"
+                                onchange={handleFieldChange}>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Target + Sort Order -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="number"
+                                label="Target Value"
+                                value={metric.targetValue}
+                                placeholder="e.g. 500000"
+                                data-field="targetValue"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="number"
+                                label="Sort Order"
+                                value={metric.sortOrder}
+                                placeholder="e.g. 1"
+                                data-field="sortOrder"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Industry (pre-populated from Step 1) -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Industry"
+                                value={metric.industry}
+                                placeholder="e.g. Manufacturing"
+                                data-field="industry"
+                                onchange={handleFieldChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="toggle"
+                                label="Is Default"
+                                checked={metric.isDefault}
+                                data-field="isDefault"
+                                onchange={handleToggleChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Error -->
+                    <template if:true={errorMessage}>
+                        <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small" role="alert">
+                            <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                            <span>{errorMessage}</span>
+                        </div>
+                    </template>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        variant="neutral"
+                        onclick={handleCancel}
+                        disabled={isSaving}>
+                    </lightning-button>
+                    <lightning-button
+                        label="Save Metric"
+                        variant="brand"
+                        onclick={handleSave}
+                        disabled={isSaving}>
+                    </lightning-button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,6 +1,50 @@
 <template>
     <div class="wizard-wrapper">
 
+         <!-- ── Scheduled Job Status Bar ── -->
+            <div class="job-status-bar slds-m-bottom_small">
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-wrap slds-gutters_small">
+                    <!-- Left: status + last/next run -->
+                    <div class="slds-col slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+                        <lightning-icon icon-name="utility:clock" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                        <span class="slds-text-body_small slds-text-color_weak slds-m-right_x-small">Scheduled Job:</span>
+                        <span class={jobStatusBadgeClass}>{jobStatusBadgeLabel}</span>
+                        <span class="slds-text-body_small slds-text-color_weak slds-m-left_medium">
+                            Last run: {jobLastRun}
+                        </span>
+                        <span class="slds-text-body_small slds-text-color_weak slds-m-left_medium">
+                            Next run: {jobNextRun}
+                        </span>
+                    </div>
+                    <!-- Right: controls -->
+                    <div class="slds-col slds-grid slds-gutters_xx-small">
+                        <lightning-button
+                            label="Run Now"
+                            variant="neutral"
+                            icon-name="utility:play"
+                            onclick={handleJobRunNow}
+                            disabled={isJobCalculating}>
+                        </lightning-button>
+                        <template if:true={isJobPaused}>
+                            <lightning-button
+                                label="Activate Job"
+                                variant="success"
+                                icon-name="utility:record"
+                                onclick={handleActivateJob}>
+                            </lightning-button>
+                        </template>
+                        <template if:false={isJobPaused}>
+                            <lightning-button
+                                label="Pause Job"
+                                variant="destructive-text"
+                                icon-name="utility:pause"
+                                onclick={handlePauseJob}>
+                            </lightning-button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
         <div class="wizard-header slds-p-around_small">
 
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
@@ -14,18 +58,6 @@
             </div>
 
             <!-- 5-step stepper — custom because SLDS slds-progress has no per-step labels -->
-            <!-- Scheduled Job Status (moved above stepper) -->
-            <div class="scheduled-job-status slds-m-bottom_medium">
-                <template if:true={scheduledJob}>
-                    <lightning-icon icon-name="utility:clock" alternative-text="Scheduled" size="small"></lightning-icon>
-                    <span class="slds-m-left_x-small">{scheduledJob.label}</span>
-                    <span class="slds-text-color_weak slds-m-left_x-small">— {scheduledJob.status}</span>
-                </template>
-                <template if:false={scheduledJob}>
-                    <span class="slds-text-color_weak">No scheduled job configured.</span>
-                </template>
-            </div>
-
             <div class="stepper">
                 <template for:each={stepDots} for:item="dot">
                     <div key={dot.step} class="stepper-item">
